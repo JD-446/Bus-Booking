@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftBus | bus booking</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f6f9fc;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ---------- HEADER ---------- */
+    .navbar {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      border-bottom: 1px solid #e9eef2;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a4f8b;
+    }
+
+    .logo i {
+      background: #1a4f8b;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      width: 2.8rem;
+      height: 2.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      color: #4a5a6a;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1a4f8b;
+    }
+
+    .user-icon {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #1a4f8b;
+      font-size: 1.2rem;
+    }
+
+    .user-icon span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    /* ---------- MAIN ---------- */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #eef7ff 0%, #ffffff 100%);
+      border-radius: 28px;
+      padding: 2.5rem 2.5rem 2rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 60, 120, 0.1);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: #0b2b4a;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: #5b6f82;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+    }
+
+    /* Search card */
+    .search-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      border: 1px solid #e2ebf2;
+    }
+
+    .input-group {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3e5a74;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .input-group label i {
+      color: #1a4f8b;
+      font-size: 0.9rem;
+    }
+
+    .input-group input {
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #dfe8f0;
+      border-radius: 14px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+      background: #fafcfe;
+      font-weight: 500;
+    }
+
+    .input-group input:focus {
+      border-color: #1a4f8b;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(26, 79, 139, 0.08);
+    }
+
+    .swap-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f5fa;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 0.2rem;
+      color: #1a4f8b;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: #1a4f8b;
+      color: white;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px #1a4f8b80;
+      white-space: nowrap;
+      height: fit-content;
+      margin-bottom: 0.1rem;
+    }
+
+    .btn-primary:hover {
+      background: #0e3d6b;
+      transform: scale(1.02);
+      box-shadow: 0 10px 22px -6px #1a4f8b;
+    }
+
+    .btn-primary i {
+      font-size: 1rem;
+    }
+
+    /* ---- features / trust badges ---- */
+    .features {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 1rem 0;
+      color: #3b5b7a;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .features span i {
+      color: #1a4f8b;
+      margin-right: 0.3rem;
+    }
+
+    /* ---------- BUS LIST SECTION ---------- */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 2rem 0 1rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: #0b2b4a;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: #6a7f94;
+      font-size: 0.95rem;
+    }
+
+    .bus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bus-card {
+      background: white;
+      border-radius: 22px;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e9f0f6;
+      transition: 0.15s ease;
+    }
+
+    .bus-card:hover {
+      border-color: #b9d2e9;
+      box-shadow: 0 10px 24px -8px rgba(26, 79, 139, 0.12);
+    }
+
+    .bus-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 200px;
+    }
+
+    .bus-name {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .bus-name i {
+      color: #1a4f8b;
+      font-size: 1rem;
+    }
+
+    .bus-type {
+      font-size: 0.85rem;
+      color: #637e9b;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .amenities {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      color: #4e6b85;
+      margin-top: 0.2rem;
+    }
+
+    .amenities i {
+      margin-right: 0.2rem;
+      color: #1a4f8b;
+    }
+
+    .bus-timing {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .time {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #122f4b;
+    }
+
+    .duration {
+      font-size: 0.8rem;
+      color: #7b91a8;
+      background: #f2f7fc;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    .price-seat {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0b2b4a;
+      line-height: 1;
+    }
+
+    .price small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #617e99;
+    }
+
+    .seats {
+      background: #ecf5fe;
+      color: #1a4f8b;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #1a4f8b;
+      background: transparent;
+      color: #1a4f8b;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      background: #1a4f8b;
+      color: white;
+    }
+
+    .no-results {
+      background: white;
+      border-radius: 22px;
+      padding: 2.5rem;
+      text-align: center;
+      color: #6d8aa6;
+      border: 1px dashed #cbdae7;
+      font-weight: 500;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: white;
+      border-top: 1px solid #e2ebf2;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      color: #6f8aa3;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer i {
+      color: #1a4f8b;
+      margin: 0 0.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 1.8rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .search-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .swap-icon {
+        display: none;
+      }
+
+      .bus-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+        position: relative;
+      }
+
+      .price-seat {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .features {
+        gap: 1rem;
+      }
+
+      .price-seat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fas fa-bus"></i>
+      <span>SwiftBus</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Routes</a>
+      <a href="#">Offers</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="user-icon">
+      <i class="fas fa-user-circle"></i>
+      <span>Sign in</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO + SEARCH -->
+    <section class="hero">
+      <h1>Travel smarter, book faster</h1>
+      <p>Find and reserve bus tickets across 500+ routes</p>
+
+      <div class="search-card">
+        <div class="input-group">
+          <label><i class="fas fa-map-marker-alt"></i> From</label>
+          <input type="text" id="fromInput" placeholder="New York" value="New York">
+        </div>
+
+        <div class="swap-icon">
+          <i class="fas fa-exchange-alt"></i>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-map-marker-alt"></i> To</label>
+          <input type="text" id="toInput" placeholder="Boston" value="Boston">
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-calendar-alt"></i> Date</label>
+          <input type="date" id="dateInput" value="2025-04-15">
+        </div>
+
+        <button class="btn-primary" id="searchBtn">
+          <i class="fas fa-search"></i> Search buses
+        </button>
+      </div>
+
+      <div class="features">
+        <span><i class="fas fa-check-circle"></i> Free cancellation</span>
+        <span><i class="fas fa-bolt"></i> Instant confirmation</span>
+        <span><i class="fas fa-shield-alt"></i> Secure payment</span>
+      </div>
+    </section>
+
+    <!-- BUS LIST -->
+    <div class="section-header">
+      <h2>Available buses</h2>
+      <p id="routeInfo">New York → Boston · Wed, Apr 15</p>
+    </div>
+
+    <div class="bus-list" id="busListContainer">
+      <!-- populated by JS -->
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <i class="fas fa-bus"></i> SwiftBus — reliable bus travel since 2020 · 24/7 support
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- DATA ----------
+      const allBuses = [
+        { 
+          id: 1, 
+          name: 'SwiftLine Express', 
+          type: 'AC Sleeper', 
+          from: 'New York', 
+          to: 'Boston', 
+          dep: '07:30', 
+          arr: '11:45', 
+          duration: '4h 15m', 
+          price: 45, 
+          seats: 12,
+          amenities: ['wifi', 'power', 'water']
+        },
+        { 
+          id: 2, 
+          name: 'Metro Cruiser', 
+          type: 'AC Seater', 
+          from: 'New York', 
+          to: 'Boston', 
+          dep: '09:00', 
+          arr: '13:20', 
+          duration: '4h 20m', 
+          price: 38, 
+          seats: 8,
+          amenities: ['wifi', 'power']
+        },
+        { 
+          id: 3, 
+          name: 'NightRider', 
+          type: 'AC Sleeper', 
+          from: 'New York', 
+          to: 'Boston', 
+          dep: '22:15', 
+          arr: '02:30', 
+          duration: '4h 15m', 
+          price: 52, 
+          seats: 5,
+          amenities: ['wifi', 'power', 'blanket']
+        },
+        { 
+          id: 4, 
+          name: 'City Connect', 
+          type: 'Non-AC Seater', 
+          from: 'New York', 
+          to: 'Boston', 
+          dep: '06:15', 
+          arr: '10:50', 
+          duration: '4h 35m', 
+          price: 28, 
+          seats: 22,
+          amenities: ['power']
+        },
+        { 
+          id: 5, 
+          name: 'Royal Coach', 
+          type: 'AC Sleeper', 
+          from: 'New York', 
+          to: 'Boston', 
+          dep: '14:00', 
+          arr: '18:10', 
+          duration: '4h 10m', 
+          price: 60, 
+          seats: 3,
+          amenities: ['wifi', 'power', 'water', 'blanket']
+        },
+        { 
+          id: 6, 
+          name: 'GreenLine', 
+          type: 'AC Seater', 
+          from: 'Boston', 
+          to: 'New York', 
+          dep: '10:30', 
+          arr: '15:00', 
+          duration: '4h 30m', 
+          price: 40, 
+          seats: 15,
+          amenities: ['wifi', 'power']
+        },
+        { 
+          id: 7, 
+          name: 'QuickShuttle', 
+          type: 'Non-AC Seater', 
+          from: 'Boston', 
+          to: 'New York', 
+          dep: '13:20', 
+          arr: '18:00', 
+          duration: '4h 40m', 
+          price: 26, 
+          seats: 18,
+          amenities: []
+        },
+        { 
+          id: 8, 
+          name: 'Comfort Ride', 
+          type: 'AC Sleeper', 
+          from: 'New York', 
+          to: 'Washington', 
+          dep: '08:00', 
+          arr: '12:30', 
+          duration: '4h 30m', 
+          price: 48, 
+          seats: 7,
+          amenities: ['wifi', 'power', 'water']
+        }
+      ];
+
+      // DOM elements
+      const busListContainer = document.getElementById('busListContainer');
+      const routeInfo = document.getElementById('routeInfo');
+      const fromInput = document.getElementById('fromInput');
+      const toInput = document.getElementById('toInput');
+      const dateInput = document.getElementById('dateInput');
+      const searchBtn = document.getElementById('searchBtn');
+
+      // Helper: format date for display
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T12:00:00');
+        if (isNaN(d)) return dateStr;
+        return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+
+      // Render bus cards based on filtered array
+      function renderBuses(buses) {
+        if (!buses.length) {
+          busListContainer.innerHTML = `<div class="no-results"><i class="fas fa-bus" style="font-size: 2rem; opacity: 0.5; margin-bottom: 0.8rem; display: block;"></i> No buses available for this route. Try different cities.</div>`;
+          return;
+        }
+
+        let html = '';
+        buses.forEach(bus => {
+          // build amenities icons
+          let amenityHtml = '';
+          if (bus.amenities.includes('wifi')) amenityHtml += '<span><i class="fas fa-wifi"></i> Wi-Fi</span>';
+          if (bus.amenities.includes('power')) amenityHtml += '<span><i class="fas fa-plug"></i> Power</span>';
+          if (bus.amenities.includes('water')) amenityHtml += '<span><i class="fas fa-tint"></i> Water</span>';
+          if (bus.amenities.includes('blanket')) amenityHtml += '<span><i class="fas fa-blanket"></i> Blanket</span>'; // fallback icon
+          // if no amenities, show 'standard'
+          if (amenityHtml === '') amenityHtml = '<span><i class="fas fa-check-circle"></i> Standard</span>';
+
+          // seats text
+          const seatsLeft = bus.seats;
+          const seatsLabel = seatsLeft <= 5 ? `Only ${seatsLeft} seats left` : `${seatsLeft} seats available`;
+
+          html += `
+            <div class="bus-card" data-id="${bus.id}">
+              <div class="bus-info">
+                <div class="bus-name">
+                  <i class="fas fa-bus"></i> ${bus.name}
+                </div>
+                <div class="bus-type">
+                  <i class="fas fa-snowflake"></i> ${bus.type}
+                </div>
+                <div class="amenities">
+                  ${amenityHtml}
+                </div>
+              </div>
+
+              <div class="bus-timing">
+                <div class="time">${bus.dep} – ${bus.arr}</div>
+                <div class="duration"><i class="far fa-clock"></i> ${bus.duration}</div>
+              </div>
+
+              <div class="price-seat">
+                <div class="price">
+                  $${bus.price} <small>USD</small>
+                </div>
+                <div class="seats">
+                  <i class="fas fa-chair"></i> ${seatsLabel}
+                </div>
+                <button class="btn-outline" onclick="alert('Booking ${bus.name} — $${bus.price} (demo)')">
+                  <i class="fas fa-arrow-right"></i> Select
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        busListContainer.innerHTML = html;
+      }
+
+      // Filter buses by from, to and update route info
+      function filterAndRender() {
+        const from = fromInput.value.trim().toLowerCase() || 'new york';
+        const to = toInput.value.trim().toLowerCase() || 'boston';
+        
+        // filter buses: case insensitive match on from and to
+        const filtered = allBuses.filter(bus => 
+          bus.from.toLowerCase() === from && bus.to.toLowerCase() === to
+        );
+
+        // if no results, maybe check reverse route? (optional, but we show message)
+        // but better to keep strict: only show exact matches
+        // update route info
+        const displayFrom = fromInput.value.trim() || 'New York';
+        const displayTo = toInput.value.trim() || 'Boston';
+        const displayDate = formatDisplayDate(dateInput.value) || 'Apr 15';
+        routeInfo.innerText = `${displayFrom} → ${displayTo} · ${displayDate}`;
+
+        renderBuses(filtered);
+      }
+
+      // initial render (New York → Boston)
+      filterAndRender();
+
+      // search button handler
+      searchBtn.addEventListener('click', filterAndRender);
+
+      // allow pressing Enter in input fields
+      [fromInput, toInput, dateInput].forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            filterAndRender();
+          }
+        });
+      });
+
+      // swap cities shortcut (click on swap icon - optional)
+      const swapIcon = document.querySelector('.swap-icon');
+      if (swapIcon) {
+        swapIcon.style.cursor = 'pointer';
+        swapIcon.addEventListener('click', () => {
+          const temp = fromInput.value;
+          fromInput.value = toInput.value;
+          toInput.value = temp;
+          // Do not auto-search, wait for user to click search (or we can auto-search)
+          // but filter will update only on search. Keep it friendly: user can press search
+        });
+      }
+
+      // manual fix for blanket icon (fa-blanket doesn't exist) – just show a circle
+      // but we'll replace with standard icon using code
+      // In amenities generation we used fa-blanket – but no such icon. change to fa-moon? 
+      // better use fa-bed or fa-moon. We'll adjust dynamically in render? easier: replace in template string via CSS? 
+      // We'll adjust the amenityHtml generation: replace 'blanket' with 'moon' icon
+      // quick fix: in the generation we used fa-blanket. Let's patch it by overriding the string.
+      // Redefine renderBuses? It's defined, but we can modify before first call? 
+      // We'll just do a dynamic replace in renderBuses – but it's already defined.
+      // For simplicity, we can post-process the HTML for blanket icon.
+      // Actually better to fix inline: change the template to use 'fa-moon' for blanket.
+      // So we modify the renderBuses function again? But it's already stored. Let's reassign it to a new version.
+      // We'll override renderBuses with a fixed version.
+      // Because we want the code to work nicely, we'll do a clean redefinition.
+
+      // Rewrite renderBuses with correct blanket icon (fa-moon) and any other tweaks.
+      renderBuses = function(buses) {
+        if (!buses.length) {
+          busListContainer.innerHTML = `<div class="no-results"><i class="fas fa-bus" style="font-size: 2rem; opacity: 0.5; margin-bottom: 0.8rem; display: block;"></i> No buses available for this route. Try different cities.</div>`;
+          return;
+        }
+
+        let html = '';
+        buses.forEach(bus => {
+          // build amenities icons
+          let amenityHtml = '';
+          if (bus.amenities.includes('wifi')) amenityHtml += '<span><i class="fas fa-wifi"></i> Wi-Fi</span>';
+          if (bus.amenities.includes('power')) amenityHtml += '<span><i class="fas fa-plug"></i> Power</span>';
+          if (bus.amenities.includes('water')) amenityHtml += '<span><i class="fas fa-tint"></i> Water</span>';
+          if (bus.amenities.includes('blanket')) amenityHtml += '<span><i class="fas fa-moon"></i> Blanket</span>';
+          if (amenityHtml === '') amenityHtml = '<span><i class="fas fa-check-circle"></i> Standard</span>';
+
+          const seatsLeft = bus.seats;
+          const seatsLabel = seatsLeft <= 5 ? `Only ${seatsLeft} seats left` : `${seatsLeft} seats available`;
+
+          html += `
+            <div class="bus-card" data-id="${bus.id}">
+              <div class="bus-info">
+                <div class="bus-name">
+                  <i class="fas fa-bus"></i> ${bus.name}
+                </div>
+                <div class="bus-type">
+                  <i class="fas fa-snowflake"></i> ${bus.type}
+                </div>
+                <div class="amenities">
+                  ${amenityHtml}
+                </div>
+              </div>
+
+              <div class="bus-timing">
+                <div class="time">${bus.dep} – ${bus.arr}</div>
+                <div class="duration"><i class="far fa-clock"></i> ${bus.duration}</div>
+              </div>
+
+              <div class="price-seat">
+                <div class="price">
+                  $${bus.price} <small>USD</small>
+                </div>
+                <div class="seats">
+                  <i class="fas fa-chair"></i> ${seatsLabel}
+                </div>
+                <button class="btn-outline" onclick="alert('Booking ${bus.name} — $${bus.price} (demo)')">
+                  <i class="fas fa-arrow-right"></i> Select
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        busListContainer.innerHTML = html;
+      };
+
+      // Re-run filter and render with corrected function
+      filterAndRender();
+
+      // Also re-attach the same filterAndRender uses renderBuses (now updated)
+      // It's fine because filterAndRender references renderBuses (now overridden)
+      // Ensure the searchBtn listener uses the updated function
+      // (the listener is already attached to filterAndRender, which is intact)
+      // but filterAndRender itself uses renderBuses – now the new version
+
+      // Double-check: swap icon cursor and listener
+      // (already defined)
+    })();
+  </script>
+</body>
+</html>
